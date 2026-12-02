@@ -34,6 +34,7 @@
             <Button mnemonicParsing="false" onAction="#onDepositClicked" text="Deposit" />
             <Button mnemonicParsing="false" onAction="#onWithdrawClicked" text="Withdraw" />
              <Button mnemonicParsing="false" onAction="#onPayInterestClicked" text="Pay monthly interest" />
+            <Button mnemonicParsing="false" onAction="#onHistoryClicked" text="View history" />
          </children>
       </HBox>
       <Label alignment="CENTER" maxWidth="Infinity" style="-fx-font-weight: bold;" text="Open a new account" />

@@ -4,6 +4,7 @@ import bank.dao.BankStore;
 import bank.model.Account;
 import bank.model.AccountType;
 import bank.model.Customer;
+import bank.model.Transaction;
 import bank.view.DashboardView;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +24,7 @@ public class DashboardController {
         view.setOnDeposit(this::handleDeposit);
         view.setOnWithdraw(this::handleWithdraw);
         view.setOnOpenAccount(this::handleOpenAccount);
+        view.setOnHistory(this::handleHistory);
         view.setOnLogout(onLogout);
         view.setOnPayInterest(this::handlePayInterest);      
         refresh();
@@ -128,6 +130,21 @@ public class DashboardController {
         } catch (IllegalStateException e) {
             view.showMessage(e.getMessage(), true);
         }
+    }
+
+    private void handleHistory() {
+        Account account = selectedAccount();
+        if (account == null) return;
+        List<Transaction> list = store.history(account);
+        StringBuilder sb = new StringBuilder();
+        if (list.isEmpty()) {
+            sb.append("No transactions yet.");
+        }
+        for (Transaction t : list) {
+            sb.append(String.format("%s   %-10s   BWP %.2f   (balance BWP %.2f)%n",
+                    t.getCreatedAt().toLocalDate(), t.getType(), t.getAmount(), t.getBalanceAfter()));
+        }
+        view.showHistory(account.getAccountType() + " " + account.getAccountNumber(), sb.toString());
     }
 }
 

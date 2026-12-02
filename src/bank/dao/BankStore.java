@@ -61,4 +61,12 @@ public class BankStore {
         }
     }
 
+        public List<Transaction> history(Account a) {
+        try {
+            return transactionDAO.findByAccount(a.getAccountNumber());
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not load history: " + e.getMessage());
+        }
+    }
+
 }

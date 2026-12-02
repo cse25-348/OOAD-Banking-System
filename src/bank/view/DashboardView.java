@@ -8,6 +8,8 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert;
+import javafx.scene.control.TextArea;
 import javafx.scene.Parent;
 
 
@@ -26,7 +28,8 @@ public class DashboardView {
     private Runnable onWithdraw;
     private Runnable onOpenAccount;
     private Runnable onLogout;
-    private Runnable onPayInterest;    
+    private Runnable onPayInterest; 
+    private Runnable onHistory;   
 
     public static DashboardView load() throws IOException {
         FXMLLoader loader = new FXMLLoader (DashboardView.class.getResource("DashboardView.fxml"));
@@ -60,6 +63,25 @@ public class DashboardView {
     @FXML
     private void onPayInterestClicked() {
         if (onPayInterest != null) onPayInterest.run();
+    }
+
+    @FXML
+    private void onHistoryClicked() {
+        if (onHistory != null) onHistory.run();
+    }
+
+    public void setOnHistory(Runnable action) { this.onHistory = action; }
+
+    public void showHistory(String title, String text) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Transaction history");
+        alert.setHeaderText(title);
+        TextArea area = new TextArea(text);
+        area.setEditable(false);
+        area.setPrefRowCount(12);
+        area.setPrefColumnCount(52);
+        alert.getDialogPane().setContent(area);
+        alert.showAndWait();
     }
 
     public void setOnPayInterest(Runnable action) {

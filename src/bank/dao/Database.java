@@ -18,12 +18,14 @@ public class Database {
         try(Connection c = getConnection(); Statement s = c.createStatement()) {
 
             s.execute("CREATE TABLE IF NOT EXISTS customers ("
-             + "customer_id VARCHAR (10) PRIMARY KEY, "
-             + "first_name VARCHAR(50) NOT NULL, "
-             + "surname VARCHAR(50) NOT NULL, "
-             + "address VARCHAR(100), "
-             + "phone_number VARCHAR(20), "
-             + "email VARCHAR(100))");
+                    + "customer_id VARCHAR(10) PRIMARY KEY, "
+                    + "first_name VARCHAR(50) NOT NULL, "
+                    + "surname VARCHAR(50) NOT NULL, "
+                    + "address VARCHAR(100), "
+                    + "phone_number VARCHAR(20), "
+                    + "email VARCHAR(100), "
+                    + "username VARCHAR(50), "
+                    + "password VARCHAR(50))");  
 
              s.execute("CREATE TABLE IF NOT EXISTS accounts ("
              +"account_number VARCHAR (20) PRIMARY KEY, "
@@ -43,6 +45,9 @@ public class Database {
                 + "balance_after DOUBLE NOT NULL, "
                 + "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, "
                 + "FOREIGN KEY (account_number) REFERENCES accounts(account_number))");
+
+            s.execute("ALTER TABLE customers ADD COLUMN IF NOT EXISTS username VARCHAR(50)");
+            s.execute("ALTER TABLE customers ADD COLUMN IF NOT EXISTS password VARCHAR(50)");
         }
     }
 }

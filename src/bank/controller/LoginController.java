@@ -18,17 +18,18 @@ public class LoginController {
         view.setOnLogin(this::handleLogin);
     }
 
-private void handleLogin() {
-    String id = view.getCustomerId();
-    if (id.isEmpty()) {
-        view.showMessage("Please enter your customer ID");
-        return;
+    private void handleLogin() {
+        String username = view.getCustomerId();
+        String password = view.getPassword();
+        if (username.isEmpty() || password.isEmpty()) {
+            view.showMessage("Please enter your username and password");
+            return;
+        }
+        Customer customer = bank.login(username, password);
+        if (customer == null) {
+            view.showMessage("Invalid username or password");
+        } else {
+            onSuccess.accept(customer);
+        }
     }
-    Customer customer = bank.findCustomer(id);
-    if (customer == null) {
-        view.showMessage("Customer not found");
-    } else {
-        onSuccess.accept(customer);
-    }
-}
 }

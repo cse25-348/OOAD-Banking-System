@@ -11,8 +11,8 @@ import java.util.List;
 public class CustomerDAO {
     public void insert(Customer c) throws SQLException {
         String sql = "INSERT INTO customers "
-        + "(customer_id, first_name, surname, address, phone_number, email)"
-        + "VALUES (?, ?, ?, ?, ?, ?)";
+                + "(customer_id, first_name, surname, address, phone_number, email, username, password) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection con = Database.getConnection();
     PreparedStatement ps = con.prepareStatement(sql)) {
         ps.setString(1, c.getCustomerId());
@@ -21,6 +21,8 @@ public class CustomerDAO {
         ps.setString(4, c.getAddress());
         ps.setString(5, c.getPhoneNumber());
         ps.setString(6, c.getEmail());
+        ps.setString(7, c.getUsername());
+        ps.setString(8, c.getPassword());
         ps.executeUpdate();
         }
     }
@@ -77,7 +79,10 @@ public void update (Customer c) throws SQLException {
         rs.getString("surname"),
         rs.getString("address"),
         rs.getString("phone_number"),
-        rs.getString("email"));
+        rs.getString("email"),
+        rs.getString("username"),
+        rs.getString("password"));
+
 
     }
 }

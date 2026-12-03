@@ -30,13 +30,14 @@ public class App extends Application {
 
         if(bank.getCustomers().isEmpty()) {
             Customer thabo = new Customer("Thabo", "Molefe", "Plot 123, Gaborone", "71234567", "thabo@email.com");
+            thabo.setCredentials("thabo", "pass1234");
             bank.addCustomer(thabo);
             store.saveCustomer(thabo);
             store.saveNewAccount(thabo.openAccount(AccountType.SAVINGS, 2000));
             store.saveNewAccount(thabo.openAccount(AccountType.INVESTMENT, 1000));
         }
 
-        stage.setTitle("Banking System");
+        stage.setTitle(bank.getBankName());
         showLogin();
         stage.show();
     }

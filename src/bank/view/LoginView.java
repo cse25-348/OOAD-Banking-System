@@ -6,10 +6,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.PasswordField;
 
 public class LoginView {
     @FXML private TextField idField;
     @FXML private Label messageLabel;
+    @FXML private PasswordField passwordField;
 
     private Parent root;
     private Runnable onLogin;
@@ -35,6 +37,10 @@ public class LoginView {
     public String getCustomerId() {
         return idField.getText().trim();
     }
+
+    public String getPassword() { 
+        return passwordField.getText();
+     }  
 
     public void setOnLogin(Runnable action) {
         this.onLogin = action;

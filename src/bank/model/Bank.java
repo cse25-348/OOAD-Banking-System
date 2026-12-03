@@ -38,7 +38,27 @@ public class Bank {
         return null;
     }
 
-    //Savings and investment
+    public Customer login(String username, String password) {
+        if (username == null || password == null) {
+            return null;
+        }
+        for (Customer c : customers) {
+            if (username.equals(c.getUsername()) && c.checkPassword(password)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    public boolean usernameTaken(String username) {
+        for (Customer c : customers) {
+            if (username.equals(c.getUsername())) {
+                return true;
+            }
+        }
+        return false;
+    } 
+
     public Account openAccount(Customer customer, AccountType accountType, double initialDeposit) {
         checkRegistered(customer);
         String branch = branchList.get(0);
@@ -58,7 +78,7 @@ public class Bank {
                 throw new IllegalArgumentException("Invalid account type");
         }
     }
-                //Cheque accounts(employee details needed)
+                
 public Account openAccount(Customer customer, AccountType type, double initialDeposit, String companyName, String companyAddress) {
     checkRegistered(customer);
     if (type != AccountType.CHEQUE) {

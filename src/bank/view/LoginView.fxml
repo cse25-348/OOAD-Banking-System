@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.PasswordField?>
 
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="229.0" prefWidth="374.0" spacing="12.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bank.view.LoginView">
    <padding>
@@ -13,6 +14,7 @@
    <children>
       <Label text="Banking System Login" />
       <TextField fx:id="idField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="328.0" promptText="CUST0001" />
+      <PasswordField fx:id="passwordField" maxWidth="328.0" promptText="Password"/>
       <Button mnemonicParsing="false" onAction="#onLoginClicked" prefHeight="24.0" prefWidth="100.0" text="Login" />
       <Button mnemonicParsing="false" onAction="#onRegisterClicked" prefHeight="20.0" prefWidth="179.0" text="Register New Customer" />
       <Label fx:id="messageLabel" textFill="RED" />

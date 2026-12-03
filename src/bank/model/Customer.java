@@ -14,6 +14,8 @@ public class Customer {
     private String email;
     private List <Account> accounts;
     private Bank bank;
+    private String username;
+    private String password;
 
     public Customer(String firstName, String surname, String address, String phoneNumber, String email) {
         if (firstName == null || firstName.isBlank() || surname ==null || surname.isBlank()) {
@@ -29,9 +31,14 @@ public class Customer {
         this.email = email;
         this.accounts = new ArrayList <>();
     }
-        public static Customer restore(String customerId, String firstName, String surname, String address, String phoneNumber, String email) { 
+
+    public static Customer restore(String customerId, String firstName, String surname,
+                                   String address, String phoneNumber, String email,
+                                   String username, String password) {
         Customer c = new Customer(firstName, surname, address, phoneNumber, email);
         c.customerId = customerId;
+        c.username = username;
+        c.password = password;
         int n = Integer.parseInt(customerId.substring(4));
         if (n >= nextId) {
             nextId = n + 1;
@@ -62,6 +69,18 @@ public class Customer {
             throw new IllegalStateException("Customer is not registered with a bank");
         }
     }
+
+    public void setCredentials(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    public boolean checkPassword(String attempt) {
+        return password != null && password.equals(attempt);
+    }
+
+    public String getUsername() { return username; }
+    public String getPassword() { return password; }
 
     public Account getAccount(String accountNumber) {
         for (Account a : accounts){

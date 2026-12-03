@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.PasswordField;
 
 public class RegisterView {
     
@@ -14,6 +15,8 @@ public class RegisterView {
     @FXML private TextField addressField;
     @FXML private TextField phoneNumberField;
     @FXML private TextField emailField;
+    @FXML private PasswordField passwordField;
+    @FXML private TextField usernameField;
     @FXML private Label message;
     @FXML private Label messageLabel;
 
@@ -58,7 +61,7 @@ public class RegisterView {
         return addressField.getText().trim();
     }
 
-     public String getPhoneNumber() {
+     public String getPhone() {
         return phoneNumberField.getText().trim();
     }
 
@@ -66,12 +69,21 @@ public class RegisterView {
         return emailField.getText().trim();
     }
 
+    public String getUsername() { 
+        return usernameField.getText().trim();
+ }
+    public String getPassword() { 
+        return passwordField.getText();
+ }   
+
     public void clearFields() {
         firstNameField.clear();
         surnameField.clear();
         addressField.clear();
         phoneNumberField.clear();
         emailField.clear();
+        usernameField.clear();
+        passwordField.clear();
     }
 
     public void showMessage(String message, boolean error) {

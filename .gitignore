@@ -23,3 +23,8 @@
 hs_err_pid*
 replay_pid*
 out/
+.vscode/.vscode/
+run.ps1
+*.trace.db
+.idea/
+*.iml
